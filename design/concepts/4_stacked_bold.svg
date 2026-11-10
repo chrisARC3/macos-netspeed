@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A9DFF"/><stop offset="1" stop-color="#005FE0"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="needle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF4B3E"/><stop offset="1" stop-color="#DC0A00"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#001634" flood-opacity="0.34"/>
+    </filter>
+    <clipPath id="tileclip"><rect x="100" y="100" width="824" height="824" rx="185" ry="185"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#tile)" filter="url(#shadow)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#gloss)" clip-path="url(#tileclip)"/>
+  
+  <path d="M 285.10,620.86 A 262.0 262.0 0 1 1 738.90,620.86" fill="none" stroke="#ffffff" stroke-opacity="0.20" stroke-width="50.0" stroke-linecap="round"/>
+  <path d="M 285.10,620.86 A 262.0 262.0 0 0 1 726.62,339.58" fill="none" stroke="#ffffff" stroke-opacity="0.96" stroke-width="50.0" stroke-linecap="round"/>
+  <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round"><line x1="311.08" y1="605.86" x2="331.87" y2="593.86"/><line x1="283.52" y1="449.57" x2="307.16" y2="453.74"/><line x1="362.87" y1="312.14" x2="378.30" y2="330.52"/><line x1="512.00" y1="257.86" x2="512.00" y2="281.86"/><line x1="661.13" y1="312.14" x2="645.70" y2="330.52"/><line x1="740.48" y1="449.57" x2="716.84" y2="453.74"/><line x1="712.92" y1="605.86" x2="692.13" y2="593.86"/></g>
+  <polygon points="716.79,346.47 524.62,507.88 462.85,524.27 499.38,471.84" fill="url(#needle)"/>
+  <circle cx="512.0" cy="489.859375" r="32" fill="#ffffff"/>
+  <circle cx="512.0" cy="489.859375" r="13" fill="#0B4FBF"/>
+  <g fill-opacity="0.96"><g transform="translate(377.00,685.86) scale(0.2812)"><g fill="#ffffff"><polygon points="0.00,240.50 240.00,0.50 305.32,65.83 130.65,240.50 305.32,415.18 240.00,480.50"/><polygon points="959.00,240.50 719.00,0.50 653.67,65.83 828.35,240.50 653.67,415.18 719.00,480.50"/><circle cx="300.5" cy="240.5" r="73.0"/><circle cx="479" cy="240.5" r="73.0"/><circle cx="657.5" cy="240.5" r="73.0"/></g></g></g>
+</svg>

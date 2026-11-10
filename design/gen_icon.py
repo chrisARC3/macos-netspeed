@@ -1,12 +1,31 @@
 #!/usr/bin/env python3
-"""Generate an original NetSpeed speedometer app icon as SVG (1024x1024, macOS tile)."""
+"""Generate the NetSpeed app icon as SVG (1024x1024, macOS tile).
+
+A speedometer gauge, raised toward the top of the tile, with a white Ethernet
+glyph ( <...> ) centred below it. The gauge + glyph group is centred vertically.
+
+Usage: python3 gen_icon.py [out.svg]      (default: icon.svg)
+Render each app-icon size with rsvg-convert, e.g.
+    rsvg-convert -w 1024 -h 1024 icon.svg -o icon_512x512@2x.png
+"""
 import math, sys
 
-CX, CY = 512.0, 578.0          # gauge center (a touch below middle so the needle has headroom)
-R = 262.0                       # gauge band centerline radius
-BAND = 50.0                     # gauge band thickness
+# ---------------------------------------------------------------- layout
+CX = 512.0
+R, BAND = 262.0, 50.0           # gauge band centerline radius, thickness
 START, END = 150.0, 390.0       # arc sweep in screen degrees (opens at the bottom)
 NEEDLE = 325.0                  # needle angle (upper-right => "fast")
+GAUGE_UP, GAUGE_DOWN = 287.0, 156.0   # gauge extent above / below its centre
+
+GLYPH_OFFSET = 200.0            # glyph top, measured down from the gauge hub
+GLYPH_WIDTH = 330.0             # glyph width on the 1024 canvas
+
+# Ethernet glyph, traced from Apple's Ethernet symbol, native 960 x 481 space
+ETH_W, ETH_H = 960.0, 481.0
+
+glyph_h = GLYPH_WIDTH * ETH_H / ETH_W
+CY = 512 - (max(GAUGE_DOWN, GLYPH_OFFSET + glyph_h) - GAUGE_UP) / 2   # centre the group
+GLYPH_TOP = CY + GLYPH_OFFSET
 
 def P(r, deg):
     a = math.radians(deg)
@@ -38,6 +57,16 @@ B1   = (CX + 22 * px,  CY + 22 * py)
 B2   = (CX - 22 * px,  CY - 22 * py)
 TAIL = (CX - 60 * dx,  CY - 60 * dy)
 needle_pts = " ".join(fmt(p) for p in (T, B1, TAIL, B2))
+
+# --- Ethernet glyph: two 45-degree chevrons and three dots ---
+t = 100.5                       # horizontal thickness of each chevron arm
+c = t / 2                       # arm end-cap offset
+left = [(0, 240.5), (240, 0.5), (240 + c, 0.5 + c), (t, 240.5), (240 + c, 480.5 - c), (240, 480.5)]
+right = [(959 - x, y) for x, y in left]
+chevrons = "".join('<polygon points="' + " ".join(fmt(p) for p in pts) + '"/>' for pts in (left, right))
+dots = "".join(f'<circle cx="{x}" cy="240.5" r="64"/>' for x in (300.5, 479, 657.5))
+gs = GLYPH_WIDTH / ETH_W
+glyph_tf = f"translate({CX - GLYPH_WIDTH / 2:.2f},{GLYPH_TOP:.2f}) scale({gs:.4f})"
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
@@ -72,8 +101,11 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" vie
 
   <!-- needle + hub -->
   <polygon points="{needle_pts}" fill="url(#needle)"/>
-  <circle cx="{CX}" cy="{CY}" r="32" fill="#ffffff"/>
-  <circle cx="{CX}" cy="{CY}" r="13" fill="#0B4FBF"/>
+  <circle cx="{CX}" cy="{CY:.2f}" r="32" fill="#ffffff"/>
+  <circle cx="{CX}" cy="{CY:.2f}" r="13" fill="#0B4FBF"/>
+
+  <!-- Ethernet glyph -->
+  <g fill="#ffffff" fill-opacity="0.96" transform="{glyph_tf}">{chevrons}{dots}</g>
 </svg>
 '''
 
